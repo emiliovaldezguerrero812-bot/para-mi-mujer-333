@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Mujer</title>
+    <style>
+        body {
+            background-color: #000;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .heart-container {
+            position: relative;
+            transform-style: preserve-3d;
+            /* Inclinación de la cámara para que se vea el 3D */
+            transform: rotateX(20deg) rotateZ(10deg);
+        }
+
+        .love_word {
+            position: absolute;
+            color: #ea80b0;
+            font-size: 1.4rem;
+            text-shadow: 0 0 10px #fff;
+            letter-spacing: 2px;
+            white-space: nowrap;
+            transform-style: preserve-3d;
+        }
+
+        /* Animación idéntica a la del reel */
+        @keyframes horizontal {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        .love_word {
+            animation: horizontal 10000ms infinite alternate ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-container" id="heart"></div>
+
+    <script>
+        const heart = document.getElementById('heart');
+        const totalLines = 50; 
+        const text = "I LOVE YOU ";
+
+        for (let i = 0; i < totalLines; i++) {
+            const span = document.createElement('div');
+            span.className = 'love_word';
+            span.innerText = text.repeat(5);
+
+            // Ecuación matemática del corazón
+            const t = (i / totalLines) * Math.PI * 2;
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            
+            const scale = 15; // Tamaño del corazón
+            
+            // Posicionamiento en el espacio
+            span.style.transform = `translate3d(${x * scale}px, ${y * scale}px, 0px) rotateY(${i * 5}deg)`;
+            
+            // El delay negativo hace que cada línea empiece en un punto diferente (efecto torbellino)
+            span.style.animationDelay = `calc(${i} * -300ms)`;
+
+            heart.appendChild(span);
+        }
+    </script>
+</body>
+</html>
